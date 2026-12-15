@@ -44,7 +44,6 @@ All models were trained for 10 epochs in PyTorch (`SimpleCNN` with 5 Conv+Pool b
 ## Files
 
 - `ocular_disease_recognition.py` — Standalone Python script with `OcularDataset`, `SimpleCNN`, and all five CNN experiments selectable via CLI.
-- `ai_smart_health_portfolio_02_ocular_disease_recognition.ipynb` — Original Jupyter notebook with outputs, plots, and written discussion.
 
 ## Usage
 
@@ -57,6 +56,6 @@ python ocular_disease_recognition.py --data-dir /path/to/ocular_disease_recognit
 ## Requirements
 
 - Python 3.10+
-- `torch`, `torchvision`, `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `seaborn`
+- `torch`, `torchvision`, `numpy`, `pandas`, `scikit-learn`, `matplotlib`
 
-> **Note:** The ODIR fundus images and CSV metadata are not included in this repository. To re-run the notebook, download the ODIR dataset and update the dataset path in the notebook.
+> **Note:** The ODIR fundus images and CSV metadata are not included in this repository. To run the script, download the ODIR dataset and pass its directory via `--data-dir`.
