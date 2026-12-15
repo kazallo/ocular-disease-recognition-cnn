@@ -43,7 +43,16 @@ All models were trained for 10 epochs in PyTorch (`SimpleCNN` with 5 Conv+Pool b
 
 ## Files
 
-- `ai_smart_health_portfolio_02_ocular_disease_recognition.ipynb` — Data exploration, leakage-free splitting, custom PyTorch `OcularDataset`, and all five CNN experiments.
+- `ocular_disease_recognition.py` — Standalone Python script with `OcularDataset`, `SimpleCNN`, and all five CNN experiments selectable via CLI.
+- `ai_smart_health_portfolio_02_ocular_disease_recognition.ipynb` — Original Jupyter notebook with outputs, plots, and written discussion.
+
+## Usage
+
+Run all experiments or pick a single experiment (`binary`, `multilabel`, `transfer`, `weighted`, `augmented`):
+
+```bash
+python ocular_disease_recognition.py --data-dir /path/to/ocular_disease_recognition_processed --experiment transfer
+```
 
 ## Requirements
 
