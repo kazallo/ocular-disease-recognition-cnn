@@ -14,32 +14,31 @@ The dataset contains `6,392` color fundus images from left and right eyes across
 
 All models were trained for 10 epochs in PyTorch (`SimpleCNN` with 5 Conv+Pool blocks at `320 × 320` RGB; transfer learning with `ResNet18` at `224 × 224` with ImageNet normalization):
 
-| Experiment | Model / Setup | Task | Test Accuracy | Test Mean AUC |
-| :--- | :--- | :--- | :---: | :---: |
-| Exercise 1 | 5-block `SimpleCNN` | Binary (`D` – Diabetes) | 0.690 | 0.669 |
-| Exercise 2 | 5-block `SimpleCNN` | Multi-label (7 classes) | 0.875 | 0.740 |
-| Exercise 3 | Pretrained `ResNet18` (frozen backbone) | Multi-label (7 classes) | — | **0.800** |
-| Exercise 4 | 5-block `SimpleCNN` + `pos_weight` | Multi-label (7 classes) | 0.690 | 0.724 |
-| Exercise 5a | 5-block `SimpleCNN` + 3 augmentations | Multi-label (7 classes) | 0.880 | 0.742 |
-| Exercise 5b | 5-block `SimpleCNN` + 5 augmentations | Multi-label (7 classes) | 0.876 | 0.726 |
+| Experiment | Model / Setup | Task | Test Loss | Test Accuracy | Test Mean AUC |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| Exercise 1 | 5-block `SimpleCNN` | Binary (`D` – Diabetes) | 0.5906 | 0.693 | 0.676 |
+| Exercise 2 | 5-block `SimpleCNN` | Multi-label (7 classes) | 0.2894 | 0.879 | 0.753 |
+| Exercise 3 | Pretrained `ResNet18` (frozen backbone) | Multi-label (7 classes) | **0.2746** | **0.881** | **0.799** |
+| Exercise 4 | 5-block `SimpleCNN` + `pos_weight` | Multi-label (7 classes) | 1.0533 | 0.707 | 0.736 |
+| Exercise 5 | 5-block `SimpleCNN` + Data Augmentation (5 transforms) | Multi-label (7 classes) | 0.2916 | 0.878 | 0.746 |
 
-### Per-Class Test AUC: Scratch CNN vs. ResNet-18 Transfer Learning
+### Per-Class Test AUC Comparison
 
-| Class | Scratch CNN (Ex. 2) | ResNet-18 Transfer (Ex. 3) |
-| :--- | :---: | :---: |
-| Normal (`N`) | 0.630 | **0.690** |
-| Diabetes (`D`) | 0.665 | **0.679** |
-| Glaucoma (`G`) | 0.778 | **0.869** |
-| Cataract (`C`) | 0.904 | **0.930** |
-| AMD (`A`) | 0.674 | **0.758** |
-| Hypertension (`H`) | 0.625 | **0.741** |
-| Pathological Myopia (`M`) | 0.905 | **0.936** |
+| Class | Scratch CNN (Ex. 2) | ResNet-18 Transfer (Ex. 3) | Class Weights (Ex. 4) | Data Augmentation (Ex. 5) |
+| :--- | :---: | :---: | :---: | :---: |
+| Normal (`N`) | 0.641 | **0.682** | 0.554 | 0.632 |
+| Diabetes (`D`) | **0.690** | 0.674 | 0.654 | 0.683 |
+| Glaucoma (`G`) | 0.800 | **0.867** | 0.779 | 0.770 |
+| Cataract (`C`) | 0.908 | **0.931** | 0.914 | 0.909 |
+| AMD (`A`) | 0.630 | **0.747** | 0.690 | 0.654 |
+| Hypertension (`H`) | 0.656 | **0.753** | 0.635 | 0.647 |
+| Pathological Myopia (`M`) | **0.946** | 0.939 | 0.925 | 0.927 |
 
 ### Key Takeaways
 
-- **Transfer learning** (`ResNet18`) delivered the strongest improvement across every class—especially harder diagnoses (`H`, `A`, `G`)—while also training faster (~6 min for 10 epochs).
-- **Class weighting** (`pos_weight` up to `31.08` for Hypertension) boosted rare-class AUC (`H`, `M`) but destabilized convergence within 10 epochs and reduced overall mean AUC.
-- **Data augmentation** reduced the train–validation AUC gap from `0.086` (no augmentation) to `0.025` (3 transforms) and `-0.006` (5 transforms), showing a clear regularization vs. convergence-speed trade-off.
+- **Transfer learning** (`ResNet18`) achieved the strongest overall performance (`0.799` mean AUC, `0.881` accuracy, `0.2746` loss)—with the largest gains on harder diagnoses (`H`, `A`, `G`)—while also training faster (~6 min for 10 epochs).
+- **Class weighting** (`pos_weight` up to `31.08` for Hypertension) raised AMD (`A`) and Cataract (`C`) slightly, but shifted the loss landscape heavily within 10 epochs, dropping overall accuracy to `0.707` and mean AUC to `0.736`.
+- **Data augmentation** (horizontal/vertical flip, rotation, affine shift/scale, color jitter) sharply reduced overfitting—shrinking the Epoch-10 train–val AUC gap from `0.096` (`0.822` vs. `0.726`) to `0.009` (`0.745` vs. `0.736`)—at the cost of slower convergence within 10 epochs.
 
 ## Files
 
